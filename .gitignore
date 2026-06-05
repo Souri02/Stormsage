@@ -1,0 +1,39 @@
+# ---- Python ----
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node / Vite ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ---- Raw data & heavy regenerable outputs ----
+# NOAA bulk downloads + Zillow CSV (re-download via scripts; processed copy lives in DuckDB)
+backend/data/
+# Tableau exports: large CSVs (stormsage_combined.csv is >100MB) — regenerate with scripts/export_tableau.py
+backend/exports/**/*.csv
+
+# NOTE: the following ARE committed on purpose:
+#   - backend/artifacts/  (trained models + DuckDB, ~18MB) so the backend runs after clone
+#   - frontend/public/data/  (precomputed JSON the static GitHub Pages site needs)
+#   - backend/exports/tableau/TABLEAU_GUIDE.md
+
+# ---- Environment files ----
+.env
+.env.local
+*.local
+# keep: .env.static (needed for the static build) and backend/.env.example
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
